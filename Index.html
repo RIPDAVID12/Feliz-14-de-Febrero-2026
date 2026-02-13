@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Historia ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe6f0, #fff5f8, #ffeef7);
+            color: #4a2c2a;
+            scroll-behavior: smooth;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #ff6f91;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            margin-top: 30px;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+
+        .contador {
+            font-size: 1.5rem;
+            margin-top: 20px;
+        }
+
+        .carta {
+            max-width: 700px;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            white-space: pre-line;
+        }
+
+        /* Versículo Interactivo */
+        .versiculo-container {
+            position: relative;
+            max-width: 600px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .versiculo-corto {
+            font-size: 1.3rem;
+            font-style: italic;
+            transition: 0.3s;
+        }
+
+        .versiculo-completo {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1rem;
+            line-height: 1.6;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: 0.4s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            pointer-events: none;
+        }
+
+        /* Hover PC */
+        .versiculo-container:hover .versiculo-completo {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .versiculo-container:hover .versiculo-corto {
+            opacity: 0.3;
+        }
+
+        /* Click móvil */
+        .versiculo-container.activo .versiculo-completo {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .versiculo-container.activo .versiculo-corto {
+            opacity: 0.3;
+        }
+
+        /* Responsive */
+        @media (max-width:768px) {
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .contador {
+                font-size: 1.2rem;
+            }
+
+            .carta {
+                font-size: 1rem;
+                padding: 20px;
+            }
+
+            .versiculo-corto {
+                font-size: 1.1rem;
+            }
+
+            .versiculo-completo {
+                font-size: 0.9rem;
+            }
+
+            button {
+                font-size: 0.9rem;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section>
+        <h1>Lilian Andrea Herrera Peralta ❤️</h1>
+
+        <div class="versiculo-container">
+            <div class="versiculo-corto" id="versiculoCorto"></div>
+            <div class="versiculo-completo" id="versiculoCompleto"></div>
+        </div>
+
+        <h2>Llevamos juntos:</h2>
+        <div class="contador" id="contador"></div>
+
+        <br><br>
+        <button onclick="irACarta()">Leer Carta 💌</button>
+    </section>
+
+
+    <section id="seccionCarta">
+        <h2>Mi carta para ti 💖</h2>
+        <div class="carta" id="textoCarta"></div>
+    </section>
+
+
+    <script>
+        // 📖 Versículos Aleatorios
+
+        const versiculos = [
+            {
+                corto: "El amor es paciente y bondadoso. — 1 Corintios 13:4",
+                completo: "El amor es paciente, es bondadoso. El amor no es envidioso ni jactancioso ni orgulloso. No se comporta con rudeza, no es egoísta, no se enoja fácilmente, no guarda rencor."
+            },
+            {
+                corto: "Yo he hallado al amor de mi alma. — Cantares 3:4",
+                completo: "Apenas los hube pasado, hallé luego al amor de mi alma; lo así, y no lo dejé, hasta que lo metí en casa de mi madre, y en la cámara de la que me dio a luz."
+            },
+            {
+                corto: "Donde tú vayas, yo iré. — Rut 1:16",
+                completo: "No me ruegues que te deje y me aparte de ti; porque a dondequiera que tú fueres, iré yo, y dondequiera que vivieres, viviré. Tu pueblo será mi pueblo, y tu Dios mi Dios."
+            },
+            {
+                corto: "Sobre todas las cosas, vístanse de amor. — Colosenses 3:14",
+                completo: "Y sobre todas estas cosas vestíos de amor, que es el vínculo perfecto."
+            },
+            {
+                corto: "Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes,  - Josue 1:9",
+                completo: "porque Jehová tu Dios estará contigo en dondequiera que vayas."
+            },
+            {
+                corto: "Clama a mí, y yo te responderé . - Jeremias 33:3",
+                completo: "y te enseñaré cosas grandes y ocultas que tú no conoces"
+            },
+            {
+                corto: "Más valen dos que uno, porque obtienen más fruto de su esfuerzo. - Eclesiastés 4:9-10",
+                completo: "    Si caen, el uno levanta al otro. ¡Ay del que cae y no tiene quien lo levante!"
+            }
+        ];
+
+        const random = Math.floor(Math.random() * versiculos.length);
+
+        document.getElementById("versiculoCorto").innerText = versiculos[random].corto;
+        document.getElementById("versiculoCompleto").innerText = versiculos[random].completo;
+
+        // Click para móvil
+        const contenedorVersiculo = document.querySelector(".versiculo-container");
+        contenedorVersiculo.addEventListener("click", function () {
+            contenedorVersiculo.classList.toggle("activo");
+        });
+
+        //  Contador en tiempo real (años, meses, días, horas, min, seg)
+
+        const fechaInicio = new Date("2024-04-12T00:00:00");
+
+        function actualizarContador() {
+            const ahora = new Date();
+
+            let años = ahora.getFullYear() - fechaInicio.getFullYear();
+            let meses = ahora.getMonth() - fechaInicio.getMonth();
+            let dias = ahora.getDate() - fechaInicio.getDate();
+            let horas = ahora.getHours() - fechaInicio.getHours();
+            let minutos = ahora.getMinutes() - fechaInicio.getMinutes();
+            let segundos = ahora.getSeconds() - fechaInicio.getSeconds();
+
+
+            if (segundos < 0) {
+                segundos += 60;
+                minutos -= 1;
+            }
+            if (minutos < 0) {
+                minutos += 60;
+                horas -= 1;
+            }
+            if (horas < 0) {
+                horas += 24;
+                dias -= 1;
+            }
+            if (dias < 0) {
+                const mesAnterior = new Date(ahora.getFullYear(), ahora.getMonth(), 0);
+                dias += mesAnterior.getDate();
+                meses -= 1;
+            }
+            if (meses < 0) {
+                meses += 12;
+                años -= 1;
+            }
+
+            document.getElementById("contador").innerHTML =
+                `${años} año${años !== 1 ? 's' : ''}, ${meses} mes${meses !== 1 ? 'es' : ''}, ${dias} día${dias !== 1 ? 's' : ''},<br>
+        ${horas} hora${horas !== 1 ? 's' : ''}, ${minutos} minuto${minutos !== 1 ? 's' : ''} y ${segundos} segundo${segundos !== 1 ? 's' : ''} ❤️`;
+        }
+
+        actualizarContador();
+        setInterval(actualizarContador, 1000);
+
+        // Scroll a Carta
+
+        function irACarta() {
+            document.getElementById("seccionCarta").scrollIntoView({ behavior: "smooth" });
+            escribirCarta();
+        }
+
+        const cartaTexto = `
+Ha sido un gran viaje, una increíble aventura. Encantado de conocerte, Lilian Andrea. Gracias por siempre sacar lo mejor de mí y mostrarme lo que es el amor verdadero. Gracias a Dios por ese día en que, sin buscarnos, nos encontramos; donde nuestras almas se reconocieron y nunca más se soltaron.
+
+Un día normal como cualquier otro, un 12, quedó marcado por una J y una L, una D y una A, una Z y una H, una A y una P… creando recuerdos y momentos que bailan y sonríen cada vez que los recuerdo.
+
+Eres lo mejor que me ha pasado. He vuelto a la vida gracias a ti.
+
+En la oscuridad de mis pensamientos, tú eres la luz que me guía, la llama que calienta mi corazón. Cada latido mío lleva tu nombre, y cada suspiro es un poema silencioso que solo tú puedes escuchar.
+
+Si pudiera entregarte todo de mí, lo haría: mis risas, mis lágrimas, mi sangre, mis recuerdos… incluso los que duelen, porque todo eso también me hizo llegar a ti. Eres la razón por la que quiero vivir, la certeza de que cada día vale la pena.
+
+Prometo caminar contigo, sostener tu mano en la tormenta, y proteger tu corazón como el mío mismo. No hay sombra que me asuste si tú estás a mi lado, ni noche que me parezca larga mientras pueda mirarte y sentirte cerca.
+
+Eres mi destino, mi inspiración, mi refugio. Te amo con toda mi alma y no hay nada que no haría por ti.
+
+
+
+Si encuentro un camino
+¿Lo caminarías conmigo?
+`;
+
+        let i = 0;
+        let escribiendo = false;
+
+        function escribirCarta() {
+            if (escribiendo) return;
+            escribiendo = true;
+
+            function escribir() {
+                if (i < cartaTexto.length) {
+                    document.getElementById("textoCarta").innerHTML += cartaTexto.charAt(i);
+                    i++;
+                    setTimeout(escribir, 40);
+                }
+            }
+            escribir();
+        }
+
+    </script>
+
+</body>
+
+</html>
